@@ -1,0 +1,151 @@
+The default behavior of a **LUV Live Test** is to store the results of the tests in a directory called ``luv-results`` directly on the drive where you created the original LUV image.  But what if there is a situation where writing back to the USB (or other) media isn't feasible? It is indeed possible to send the results of the LUV Live Test to another place.  
+
+One option is to create an Apache2 configuration that allows you to send the test results to an IP address (or localhost) on a device.  This can be done as follows, (presuming Apache2 is already set up to be able to receive file uploads via ``POST`` method).   
+
+#. Create a directory in the root of your ``/var/www/{index.html}``; this is where the uploads will be saved:: 
+
+   # mkdir my-luv-test-results
+   
+#. Configure apache2.conf (located under ``/etc/apache2/apache2.conf``) as follows:: 
+  
+     <Directory "/var/www/sites/">
+        Options Indexes MultiViews
+        AllowOverride None
+        Order allow,deny
+        Allow from all
+     </Directory>
+
+     <Directory /var/www/luv-storage/>
+       AddDescription "<span class='description'>Posted by '%{Host}i'</span>" .tgz .tar.gz
+       AddDescription "<span class='description'>ZIP compressed archive</span>" .zip
+       AddDescription "<span class='description'>Plain text file</span>" .txt .nfo .faq .readme
+       AddDescription "<span class='description'>Hypertext Markup Language</span>" .html .shtml .htm
+       AddDescription "<span class='description'>Adobe Portable Document Format</span>" .pdf
+     </Directory>
+
+#. Enable apache2's php module (if it is not already)::
+   
+   # sudo php5enmod
+
+   If this throws an error, you probably have to install php5 and/or the libapache2 module::
+
+   # sudo apt-get install php5
+   # sudo apt-get install libapache2-mod-php5
+   # sudo service apache2 restart	
+
+#. Check in the contents of /etc/apache2/mods-avalaible/php5.load::
+
+   # LoadModule php5_module /usr/lib/apache2/modules/libphp5.so
+
+   For the ``php5.conf`` ::
+   
+     <FilesMatch ".+\.ph(p[345]?|t|tml)$">
+        SetHandler application/x-httpd-php
+      </FilesMatch>
+      <FilesMatch ".+\.phps$">
+        SetHandler application/x-httpd-php-source
+        # Deny access to raw php sources by default
+        # To re-enable it's recommended to enable access to the files
+        # only in specific virtual host or directory
+          Order Deny,Allow
+          Deny from all
+      </FilesMatch>
+        # Deny access to files without filename (e.g. '.php')
+      <FilesMatch "^\.ph(p[345]?|t|tml|ps)$">
+          Order Deny,Allow
+          Deny from all
+      </FilesMatch>
+ 
+     # Running PHP scripts in user directories is disabled by default
+     #
+     # To re-enable PHP in user directories comment the following lines
+     # (from <IfModule ...> to </IfModule>.) Do NOT set it to On as it
+     # prevents .htaccess files from disabling it.
+     <IfModule mod_userdir.c>
+      <Directory /home/*/public_html>
+          php_admin_flag engine Off
+      </Directory>
+     </IfModule>
+ 
+#. Now go to sites-enabled directory and edit ``000-default.conf`` to be sure DocumentRoot points to ``/var/www/``
+
+   Right below the ``ServerAdmin webmaster@localhost`` add/ edit as follows
+
+   ::
+
+     ScriptAlias /cgi-bin/ /usr/lib/cgi-bin/
+      <Directory "/usr/lib/cgi-bin">
+          AllowOverride All
+          Options +ExecCGI -MultiViews
+          Order allow,deny
+          Allow from all
+      </Directory>
+   
+   Then edit the ``default-ssl.conf`` to point to the place where the files will be served::
+  
+     DocumentRoot /var/www/
+ 
+ 
+#. Create ``form.html`` under ``/var/www/html`` 
+
+   ::
+    
+     <html>
+      <head></head>
+      <body>
+          <h4> File uploads </h4>
+          <form enctype="multipart/form-data" action="/cgi-bin/upload.php" method="post" accept-charset="utf-8">
+              <p>
+                  Select File:
+                  <input type="hidden" name="MAX_FILE_SIZE" value="500000" />
+                  <input type="file" size="500000" name="uploadedfile" />
+                  <input type="submit" name="Upload" value="Upload" />
+              </p>
+          </form>
+        </body>
+       </html>
+
+#.  Create ``upload.php`` under ``/usr/lib/cgi-bin/`` 
+    
+    ::
+      
+      <?php
+	<?php 
+	   $target_path = "/var/www/luv-storage/";
+	   $target_path = $target_path . basename( $_FILES['uploadedfile']['name']);
+	 
+	    echo "Source=" .      $_FILES['uploadedfile']['name'] . "<br />";
+	    echo "Destination=" .   "/var/www/luv-storage/" . "<br />";
+	    echo "Target path=" .   $target_path . "<br />";
+	    echo "Size=" .        $_FILES['uploadedfile']['size'] . "<br />";
+	     
+	    $date = date('Y-m-d H:i:s');
+	     
+	    // check if size exceeds the limit set
+	    if (($_FILES['uploadedfile']['size']) > 500000)
+	    {
+	      echo "The file is too large to upload, upload failed!<br>";
+	    }
+	    else
+	    {
+	      // Rename the file if already exists by appending the timestamp to it.
+	      if(file_exists($target_path)){
+		  $_FILES['uploadedfile']['name'] = $_FILES['uploadedfile']['name'].$date;
+		  $target_path = $target_path .$date;
+	      }
+	     
+	      // upload the file to the destination folder
+		if(move_uploaded_file($_FILES['uploadedfile']['tmp_name'], $target_path)) {
+		  echo "The file ".  basename( $_FILES['uploadedfile']['name']).
+		  " has been uploaded";
+	      }
+	      else
+	      {
+	      echo "There was an error uploading the file, please try again!";
+	      } 
+	    }  
+	    ?> 
+ 
+#. On the client side run::
+
+   $ curl -F “uploadedfile=@/path/to/file”  http://ipaddress/cgi-bin/upload.php
