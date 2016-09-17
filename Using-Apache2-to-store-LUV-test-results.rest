@@ -1,6 +1,9 @@
 The default behavior of a **LUV Live Test** is to store the results of the tests in a directory called ``luv-results`` directly on the drive where you created the original LUV image.  But what if there is a situation where writing back to the USB (or other) media isn't feasible? It is indeed possible to send the results of the LUV Live Test to another place.  
 
-One option is to create an Apache2 configuration that allows you to send the test results to an IP address (or localhost) on a device.  This can be done as follows, (presuming Apache2 is already set up to be able to receive file uploads via ``POST`` method).   
+One option is to create an Apache2 configuration that allows you to send the test results to an IP address (or localhost) on a device.  This can be done as follows, (presuming `Apache2 is already set up`_ to be able to receive file uploads via ``POST`` method).   
+
+Server side
+-----------
 
 #. Create a directory in the root of your ``/var/www/{index.html}``; this is where the uploads will be saved:: 
 
@@ -33,7 +36,7 @@ One option is to create an Apache2 configuration that allows you to send the tes
    # sudo apt-get install libapache2-mod-php5
    # sudo service apache2 restart	
 
-#. Check in the contents of /etc/apache2/mods-avalaible/php5.load::
+   Check in the contents of /etc/apache2/mods-availaible/php5.load::
 
    # LoadModule php5_module /usr/lib/apache2/modules/libphp5.so
 
@@ -67,7 +70,7 @@ One option is to create an Apache2 configuration that allows you to send the tes
       </Directory>
      </IfModule>
  
-#. Now go to sites-enabled directory and edit ``000-default.conf`` to be sure DocumentRoot points to ``/var/www/``
+#. Now go to the ``sites-enabled`` directory and edit ``000-default.conf`` to be sure DocumentRoot points to ``/var/www/``
 
    Right below the ``ServerAdmin webmaster@localhost`` add/ edit as follows
 
@@ -86,7 +89,7 @@ One option is to create an Apache2 configuration that allows you to send the tes
      DocumentRoot /var/www/
  
  
-#. Create ``form.html`` under ``/var/www/html`` 
+#. Create ``form.html`` under ``/var/www/sites`` 
 
    ::
     
@@ -121,7 +124,7 @@ One option is to create an Apache2 configuration that allows you to send the tes
 	     
 	    $date = date('Y-m-d H:i:s');
 	     
-	    // check if size exceeds the limit set
+	    // check whether size exceeds the limit set
 	    if (($_FILES['uploadedfile']['size']) > 500000)
 	    {
 	      echo "The file is too large to upload, upload failed!<br>";
@@ -146,6 +149,13 @@ One option is to create an Apache2 configuration that allows you to send the tes
 	    }  
 	    ?> 
  
-#. On the client side run::
+Client side
+-----------
+
+#. On the client where you're gathering your LUV Live test results, run::
 
    $ curl -F “uploadedfile=@/path/to/file”  http://ipaddress/cgi-bin/upload.php
+
+
+
+.. _Apache2 is already set up: https://help.ubuntu.com/lts/serverguide/httpd.html
