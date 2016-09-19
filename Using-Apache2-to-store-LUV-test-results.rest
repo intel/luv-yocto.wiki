@@ -1,6 +1,6 @@
 The default behavior of a **LUV Live Test** is to store the results of the tests in a directory called ``luv-results`` directly on the drive where you created the original LUV image.  But what if there is a situation where writing back to the USB (or other) media isn't feasible? It is indeed possible to send the results of the LUV Live Test to another place.  
 
-One option is to create an Apache2 configuration that allows you to send the test results to an IP address (or localhost) on a device.  This can be done as follows, (presuming `Apache2 is already set up`_ to be able to receive file uploads via ``POST`` method).   
+One option is to create an Apache2 configuration that allows you to send the test results to an IP address (or localhost) on a device.  This can be done as follows (presuming `Apache2 is already set up`_ to be able to receive file uploads via ``POST`` method).
 
 Server side
 -----------
@@ -70,9 +70,9 @@ Server side
       </Directory>
      </IfModule>
  
-#. Now go to the ``sites-enabled`` directory and edit ``000-default.conf`` to be sure DocumentRoot points to ``/var/www/``
+#. Now go to the ``sites-enabled`` directory and edit ``000-default.conf`` to be sure DocumentRoot points to ``/var/www/`` (this setting may be different if you have previously customized Apache2).
 
-   Right below the ``ServerAdmin webmaster@localhost`` add/ edit as follows
+   Right below the ``ServerAdmin webmaster@localhost`` add/ edit as follows:
 
    ::
 
