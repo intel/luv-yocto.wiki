@@ -7,7 +7,7 @@ Server side
 
 #. Create a directory in the root of your ``/var/www/{index.html}``; this is where the uploads will be saved:: 
 
-   # mkdir my-luv-test-results
+   # mkdir luv-storage
    
 #. Configure apache2.conf (located under ``/etc/apache2/apache2.conf``) as follows:: 
   
