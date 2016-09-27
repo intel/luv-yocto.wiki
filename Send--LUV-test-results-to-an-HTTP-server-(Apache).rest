@@ -1,12 +1,15 @@
-The default behavior of a **LUV Live Test** is to store the results of the tests in a directory called ``luv-results`` directly on the drive where you created the original LUV image.  But what if there is a situation where writing back to the USB (or other) media isn't feasible? It is indeed possible to send the results of the LUV Live Test to another place.  
+The default behavior of a **LUV Live Test** is to store the results of the tests in a directory called ``luv-results`` directly on the disk where you created the original LUV image.  But what if there is a situation where writing back to the USB (or other) media isn't feasible? It is indeed possible to send the results of the LUV Live Test to an HTTP server where it can be stored and reviewed entirely independent from your client machine.  
 
-One option is to create an Apache2 configuration that allows you to send the test results to an IP address (or localhost) on a device.  This can be done as follows (presuming `Apache2 is already set up`_ to be able to receive file uploads via ``POST`` method).
+One way to do this is to set up an HTTP server to collect test results. This would be especially convenient in a situation with multiple machines running LUV; all of the test results get sent to the server automatically!  
+
+In this example scenario, we'll presume an `Apache2 is already set up`_ on Ubuntu.  Of course, any server that is set up to be able to receive file uploads via ``POST`` method running on any Linux distribution can work just as well.
 
 Server side
 -----------
 
-#. Create a directory in the root of your ``/var/www/{index.html}``; this is where the uploads will be saved:: 
+#. The default location of the server files when installing Apache is ``/var/www/`` for Ubuntu; this is where the uploads will be saved.  Create a directory here:: 
 
+   # cd /var/www
    # mkdir luv-storage
    
 #. Configure apache2.conf (located under ``/etc/apache2/apache2.conf``) as follows:: 
@@ -152,10 +155,23 @@ Server side
 Client side
 -----------
 
-#. On the client where you're gathering your LUV Live test results, run::
+#. On the client where you're gathering your LUV Live test results, use a serial console (**more info about how to do this is coming soon**) run this command ::
 
    $ curl -F “uploadedfile=@/path/to/file”  http://ipaddress/cgi-bin/upload.php
 
+
+In the works
+------------
+
+This documentation is a Work In Progress (WIP).  LUV engineers are currently working on and reviewing patches to implement support for the client side -- where a simple ``LUV.cfg`` file at the top of the boot partition can be set with specific parameters.  See also: 
+
+`https://lists.01.org/pipermail/luv/2016-August/001254.html <https://lists.01.org/pipermail/luv/2016-August/001254.html>`_
+
+`https://lists.01.org/pipermail/luv/2016-August/001263.html <https://lists.01.org/pipermail/luv/2016-August/001263.html>`_
+
+`https://01.0rg/linux-ufei-validation/downloads <https://01.0rg/linux-ufei-validation/downloads>`_  
+
+`https://lists.01.org/pipermail/luv/2016-August/00127.html <https://lists.01.org/pipermail/luv/2016-August/001267.html>`_
 
 
 .. _Apache2 is already set up: https://help.ubuntu.com/lts/serverguide/httpd.html
