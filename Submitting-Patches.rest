@@ -238,7 +238,7 @@ Revising your patches
 Unless you are a deity, it is unlikely that your patches will be perfect
 the first time. You will likely need to send one or more revised
 versions of your work. You will receive feedback on your patches.
-**Please do take feedback personally**. Please answer the questions you
+**Please do not take feedback personally**. Please answer the questions you
 are asked. Be ready to defend your code, but also be open to feedback.
 Please agree or disagree on the feedback you receive. It is OK to
 disagree. If you disagree, defend your code, make your case with
