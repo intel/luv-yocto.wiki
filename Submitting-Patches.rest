@@ -122,12 +122,14 @@ LUV Project.
 
   ::
 
+    component: subcomponent: short summary
+
     Here you describe what the problem is with the current implementation and
     how your change fixes the problem. If you are adding a new feature, you
     describe why this feature will benefit the project and why people would
     want it.
 
-    If for some reason your code cannot be understood by looking at it quickly
+    If, for some reason, your code cannot be understood by looking at it quickly
     this is the place to explain.
 
     If you are fixing a bug, it would be good to include a link to a bug database.
@@ -278,15 +280,13 @@ containing three dashes:
 Your change log is useful for people reviewing your patches to know what
 to look for in your new version. It will be dropped when applying your
 patches. The three dashes act as `scissors cut
-lines <https://git-scm.com-docs-git-am>`__.
+lines <https://git-scm.com/docs/git-am>`__.
 
 
 In summary
 ==========
 
-
 TL;DR version.  Before submitting your patches, you must:
-
 
 -  Format your patches according to the guidance given here and in the
    `Yocto Project <http://www.yoctoproject.org-docs-1.8-dev-manual-dev-manual.html#how-to-submit-a-change>`__
