@@ -286,7 +286,7 @@ lines <https://git-scm.com/docs/git-am>`__.
 In summary
 ==========
 
-TL;DR version.  Before submitting your patches, you must:
+Before submitting your patches, you must:
 
 -  Format your patches according to the guidance given here and in the
    `Yocto Project <http://www.yoctoproject.org-docs-1.8-dev-manual-dev-manual.html#how-to-submit-a-change>`__
