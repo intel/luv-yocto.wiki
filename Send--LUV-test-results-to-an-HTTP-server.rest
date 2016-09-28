@@ -73,7 +73,7 @@ Server side
       </Directory>
      </IfModule>
  
-#. Now go to the ``sites-enabled`` directory and edit ``000-default.conf`` to be sure DocumentRoot points to ``/var/www/`` (this setting may be different if you have previously customized Apache2).
+#. Now go to the ``sites-available`` directory and edit ``000-default.conf`` to be sure DocumentRoot points to ``/var/www/`` (this setting may be different if you have previously customized Apache2).
 
    Right below the ``ServerAdmin webmaster@localhost`` add/ edit as follows:
 
