@@ -2,7 +2,7 @@ The default behavior of a **LUV Live Test** is to store the results of the tests
 
 One way to do this is to set up an HTTP server to collect test results. This would be especially convenient in a situation with multiple machines running LUV; all of the test results get sent to the server automatically!  
 
-In this example scenario, we'll presume an `Apache2 is already set up`_ on Ubuntu.  Of course, any server that is set up to be able to receive file uploads via ``POST`` method running on any Linux distribution can work just as well.
+In this example scenario, we'll presume `Apache2 is already set up`_ on Ubuntu.  Of course, any server (that is set up to be able to receive file uploads via ``POST`` method) running on any Linux distribution can work just as well.
 
 Server side
 -----------
@@ -155,7 +155,7 @@ Server side
 Client side
 -----------
 
-#. On the client where you're gathering your LUV Live test results, use a serial console (**more info about how to do this is coming soon**) run this command ::
+#. On the client where you're gathering your LUV Live Test results, run this command over serial console (**more info about how to do this is coming soon**) ::
 
    $ curl -F “uploadedfile=@/path/to/file”  http://ipaddress/cgi-bin/upload.php
 
@@ -163,7 +163,7 @@ Client side
 In the works
 ------------
 
-This documentation is a Work In Progress (WIP).  LUV engineers are currently working on and reviewing patches to implement support for the client side -- where a simple ``LUV.cfg`` file at the top of the boot partition can be set with specific parameters.  See also: 
+This bonus documentation is a Work In Progress (WIP).  LUV engineers are currently working on and reviewing patches to implement support for the client side, where a simple ``LUV.cfg`` file at the top of the boot partition can be set with specific parameters that make configuration even easier.  See also: 
 
 `https://lists.01.org/pipermail/luv/2016-August/001254.html <https://lists.01.org/pipermail/luv/2016-August/001254.html>`_
 
