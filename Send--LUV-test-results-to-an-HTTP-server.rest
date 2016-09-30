@@ -23,9 +23,9 @@ Server side
 
 #. The default location of the server files when installing Apache is ``/var/www/``; this is where the uploads will be saved.  Create a directory here::
 
-        $ sudo su
-        # cd /var/www
-        # mkdir luv-storage
+   $ sudo su
+   # cd /var/www
+   # mkdir luv-storage
 
 #. Install the necessary modules to allow the web server to accept our ``POST`` requests from the PHP file we are going to create.
 
@@ -89,7 +89,7 @@ Server side
 
 The above script is taken from `PHP code`_ and modified to suit our needs.  The script checks for the size of the uploading file and, if it is more than 500 KB, will not upload the file.  For files less than 500 KB, it checks for an existing file with the same name; and if it exists, renames it and uploads it to the ``luv-storage`` directory.
 
-# Include the path where the uploaded PHP script resides  This script is responsible for file upload using POST method as Apache2 doesn't support ``POST`` method by default.
+#. Include the path where the uploaded PHP script resides  This script is responsible for file upload using POST method as Apache2 doesn't support ``POST`` method by default.
 
 #. Now go to the ``sites-available`` directory and edit ``000-default.conf`` to be sure DocumentRoot points to ``/var/www/`` (this setting may be different if you have previously customized Apache2).
 
