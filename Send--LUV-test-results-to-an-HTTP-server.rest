@@ -123,13 +123,23 @@ Server side
 Client side
 -----------
 
-Following the above steps will give you a working web server that's able to accept the results of the test suite. Now, the final thing we will do is customize the `luv-netboot-image`_.  After downloading the image, find the ``luv_netboot_script.py`` to modify the ``luv-storage`` kernel parameter in the ``grub.cfg`` file within the ``luv-netboot-image.efi file.  
+Following the above steps will give you a working web server that's able to accept the results of the test suite. So how do we actually get the results sent there? 
+
+#. Download the LUV Live image from `here`_.
+
+#. Download the script `modify_luv_netboot_efi.py`_ from the github repo.
+
+Now we'll use the Python script to customize the binary image.  This script will enable a feature in the EFI binary that allows the results to be sent to a centralized location, such as a webserver, when booting LUV via netboot.
+
+Modifying the binary with a script can be tricky; there is a high chance of making it unreadable while modifying it.  So care has been taken to ensure that the script allows for modification of the luv_storage parameter only when it
+is of a certain size.  Read more about the usage of this script in the `link coming soon`_. 
 
 #. Run the script
 
-     $ ./luv_netboot_script.py -f luv-netboot-image.efi -u http://ipaddress/cgi-bin/upload.php -n 10.11.12.13,64001
+     $ ./modify_luv_netboot_efi.py -f /path/to/luv-netboot-image.efi -n 10.20.30.40,64001 -u http://ipaddress/path/to/folder
 
-   The reason we pass the IP address instead of the domain name is that LUV doesn't resolve the domain hostname to an IP address.  So for the sake of simplicity, IP address is used.  
+   We're passing the IP address instead of the domain name because LUV doesn't resolve the domain hostname to an IP address.  So for the sake of simplicity, IP address is used.  You can also run the script with the :option:`--verbose`` option.  
+
  
 .. TODO: finish this.
 
@@ -143,11 +153,12 @@ This bonus documentation is a Work In Progress (WIP).  LUV engineers are current
 
 `https://lists.01.org/pipermail/luv/2016-August/001263.html <https://lists.01.org/pipermail/luv/2016-August/001263.html>`_
 
-`https://01.0rg/linux-ufei-validation/downloads <https://01.0rg/linux-ufei-validation/downloads>`_  
-
 `https://lists.01.org/pipermail/luv/2016-August/00127.html <https://lists.01.org/pipermail/luv/2016-August/001267.html>`_
 
 
+.. _our downloads page: https://01.0rg/linux-ufei-validation/downloads
 .. _Apache2 has already been installed: https://help.ubuntu.com/lts/serverguide/httpd.html
 .. _PHP code: http://www.tizag.com/phpT/fileupload.php
 .. _luv-netboot-image: https://01.org/linux-uefi-validation/downloads
+.. _here: `https://01.org/linux-uefi-validation/downloads
+.. _modify_luv_netboot_efi.py: https://github.com/01org/luv-yocto/modify_luv_netboot_efi.py
