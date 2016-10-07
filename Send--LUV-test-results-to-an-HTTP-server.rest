@@ -136,7 +136,7 @@ is of a certain size.  Read more about the usage of this script in the `link com
 
 #. Run the script
 
-     $ ./modify_luv_netboot_efi.py -f /path/to/luv-netboot-image.efi -n 10.20.30.40,64001 -u http://ipaddress/path/to/folder
+     $ ./modify_luv_netboot_efi.py -f /path/to/luv-netboot-image.efi -n 10.20.30.40,64001 -u http://ipaddress/cgi-bin/upload.php
 
    We're passing the IP address instead of the domain name because LUV doesn't resolve the domain hostname to an IP address.  So for the sake of simplicity, IP address is used.  You can also run the script with the :option:`--verbose`` option.  
 
