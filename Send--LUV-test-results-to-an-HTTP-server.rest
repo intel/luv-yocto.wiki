@@ -50,7 +50,7 @@ Server side
 
    ``AddDescription`` is a directive that specifies the format of the uploaded file. Add other formats, if needed.
 
-#.  Create ``upload.php`` under ``/usr/lib/cgi-bin/`` 
+#.  Create ``upload_files.php`` under ``/usr/lib/cgi-bin/`` 
     
     ::
       
@@ -90,6 +90,8 @@ Server side
 	      } 
 	    }  
 	    ?>
+
+     $ sudo chmod +x upload_files.php
 
     The above script is taken from `PHP code`_ and modified to suit our needs.  The script checks 
     for the size of the uploading file and, if it is more than 500 KB, will not upload the file.  
