@@ -55,7 +55,7 @@ Server side
     ::
       
       <?php
-	<?php 
+ 
 	   $target_path = "/var/www/luv-storage/";
 	   $target_path = $target_path . basename( $_FILES['uploadedfile']['name']);
 	 
