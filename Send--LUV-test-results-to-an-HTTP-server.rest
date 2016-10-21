@@ -110,8 +110,7 @@ Server side
       <Directory "/usr/lib/cgi-bin">
           AllowOverride All
           Options +ExecCGI -MultiViews
-          Order allow,deny
-          Allow from all
+          Require all granted
       </Directory>
 
 #. Enable the ``default`` site with a2enmod:: 
