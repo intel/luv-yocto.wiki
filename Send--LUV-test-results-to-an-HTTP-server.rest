@@ -31,7 +31,8 @@ Server side
 
 #. Install the necessary modules to allow the web server to accept our ``POST`` requests from the PHP file we are going to create.
 
-   $ sudo apt-get install php7.0  
+   $ sudo apt-get install php7.0
+
    $ sudo apt-get install libapache2-mod-php7.0
  
 #. So far we've created a directory for storing the results and installed the required module.  Now we let the web server know that ``luv-storage`` is the directory where the results should be posted.  So we configure ``apache2.conf`` (located under ``/etc/apache2/apache2.conf``) as follows with the following blocks:: 
