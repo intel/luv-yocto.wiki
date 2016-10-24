@@ -54,10 +54,15 @@ Server side
     
       <?php
       //
+
       // Copyright 2016 Intel Corporation; author Gayatri Kammela
+
       //
+
       // This script enables the HTTP POST method and allows the user to upload the
+
       // file to specified location/directory 
+
       //
 
       // specify the directory where all the uploads should go to
@@ -99,7 +104,8 @@ Server side
 
       ?>
 
-     $ sudo chmod +x upload.php
+
+    $ sudo chmod +x upload.php
 
     The script checks for the size of the uploading file and, if it is more than 500 KB, will not upload the file.  
     For files less than 500 KB, it checks for an existing file with the same name; and if it exists, 
