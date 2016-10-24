@@ -54,22 +54,32 @@ Server side
     
       <?php
       //
+
       // Copyright 2016 Intel Corporation; author Gayatri Kammela
+
       //
+
       // This script enables the HTTP POST method and allows the user to upload the
+
       // file to specified location/directory 
+
       //
 
       // specify the directory where all the uploads should go to
+
       $uploads_dir = "/var/www/luv-storage/";
+
       $my_file = $uploads_dir . basename( $_FILES['uploadedfile']['name']);
+
       $date = date('_Y-m-d--H:i:s');
 
       // check whether size exceeds the limit set
+
       if (($_FILES['uploadedfile']['size']) > 500000)
       {
           echo "The file is too large to upload, upload failed!<br>";
       }
+
       else
       {
           // Rename the file if already exists by appending the timestamp to it.
