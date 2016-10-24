@@ -50,46 +50,50 @@ Server side
 
    ``AddDescription`` is a directive that specifies the format of the uploaded file. Add other formats, if needed.
 
-#.  Create ``upload_files.php`` under ``/usr/lib/cgi-bin/`` 
+#.  Create ``upload.php`` under ``/usr/lib/cgi-bin/`` 
     
-    ::
-      
-      <?php
- 
-	   $target_path = "/var/www/luv-storage/";
-	   $target_path = $target_path . basename( $_FILES['uploadedfile']['name']);
-	 
-	    echo "Source=" .      $_FILES['uploadedfile']['name'] . "<br />";
-	    echo "Destination=" .   "/var/www/luv-storage/" . "<br />";
-	    echo "Target path=" .   $target_path . "<br />";
-	    echo "Size=" .        $_FILES['uploadedfile']['size'] . "<br />";
-	     
-	    $date = date('Y-m-d H:i:s');
-	     
-	    // check whether size exceeds the limit set
-	    if (($_FILES['uploadedfile']['size']) > 500000)
-	    {
-	      echo "The file is too large to upload, upload failed!<br>";
-	    }
-	    else
-	    {
-	      // Rename the file if already exists by appending the timestamp to it.
-	      if(file_exists($target_path)){
-		  $_FILES['uploadedfile']['name'] = $_FILES['uploadedfile']['name'].$date;
-		  $target_path = $target_path .$date;
-	      }
-	     
-	      // upload the file to the destination folder
-		if(move_uploaded_file($_FILES['uploadedfile']['tmp_name'], $target_path)) {
-		  echo "The file ".  basename( $_FILES['uploadedfile']['name']).
-		  " has been uploaded";
-	      }
-	      else
-	      {
-	      echo "There was an error uploading the file, please try again!";
-	      } 
-	    }  
-	    ?>
+<?php
+//
+// Copyright 2016 Intel Corporation; author Gayatri Kammela
+//
+// This script enables the HTTP POST method and allows the user to upload the
+// file to specified location/directory
+//
+
+
+// specify the directory where all the uploads should go to
+$uploads_dir = "/var/www/luv-storage/";
+$my_file = $uploads_dir . basename( $_FILES['uploadedfile']['name']);
+$date = date('_Y-m-d--H:i:s');
+
+// check whether size exceeds the limit set
+if (($_FILES['uploadedfile']['size']) > 500000)
+{
+    echo "The file is too large to upload, upload failed!<br>";
+}
+else
+{
+    // Rename the file if already exists by appending the timestamp to it.
+    if(file_exists($my_file))
+    {
+        $_FILES['uploadedfile']['name'] = $_FILES['uploadedfile']['name'].$date;
+        $my_file = $my_file .$date;
+    }
+
+    // check if the file has been uploaded
+    if(move_uploaded_file($_FILES['uploadedfile']['tmp_name'], $my_file))
+    {
+        echo "Success! Your file " . basename( $_FILES['uploadedfile']['name']).
+             " has been uploaded!";
+    }
+    else
+    {
+        echo "Oops! We didn't receive your file! Try again!";
+    }
+
+}
+
+?>
 
      $ sudo chmod +x upload_files.php
 
