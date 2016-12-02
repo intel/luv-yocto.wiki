@@ -8,11 +8,11 @@ The script is written in python and is compatible with python versions 2.7 and 3
 
 The two basic forms of the command to execute the script are shown below without arguments.
 
-$ python modify_luv_netboot_efi.py
+$ `python modify_luv_netboot_efi.py`
 
 Or
 
-$ ./modify_luv_netboot_efi.py
+$ `./modify_luv_netboot_efi.py`
 
 Note: Executing the script without arguments returns an error because you must specify the EFI binary.
 
@@ -34,13 +34,13 @@ Usage: modify_luv_netboot_efi.py [-h] [-f FILENAME] [-n LUV_NETCONSOLE] [-u URL_
 
 An example of correctly specifying the arguments is shown below.
 
-$ ./modify_luv_netboot_efi.py -f /path/to/luv-netboot-image.efi -n 10.20.30.40,64001 -u http://ipaddress/cgi-bin/upload.php
+$ `./modify_luv_netboot_efi.py -f /path/to/luv-netboot-image.efi -n 10.20.30.40,64001 -u http://ipaddress/cgi-bin/upload.php`
 
 In the example above, we assigned FILENAME to the --file argument, the IP address and port to the --netconsole argument, and the URL to the --url argument. The key part of this example is that the correct values were passed to the arguments. The arguments can appear in any order.
 
 To see which parameters have changed or if the script is reading the correct EFI binary, use the verbose optional argument (-v or --verbose):
 
-$ ./modify_luv_netboot_efi.py -u http://ipaddress/cgi-bin/upload.php -f /path/to/luv-netboot-image.efi -n 10.20.30.40,64001 -v
+`$ ./modify_luv_netboot_efi.py -u http://ipaddress/cgi-bin/upload.php -f /path/to/luv-netboot-image.efi -n 10.20.30.40,64001 -v`
 
 For information on how to get the correct URL for the web server if you already have or created one, refer to the documentation at https://github.com/01org/luv-yocto/wiki/Send--LUV-test-results-to-an-HTTP-server. Also, refer to “Steps on how to get IP address and choose port number” under section IV in meta-luv/README if you are unsure of choosing the port number or the IP address.
 
