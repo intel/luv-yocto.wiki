@@ -1,4 +1,6 @@
 # Bonus Documentation
+## About us
+* [Linux UEFI Validation](https://github.com/01org/luv-yocto/wiki/Linux-UEFI-Validation)
 
 ## Tips and Tricks
 * [Send LUV test results to an HTTP server](https://github.com/01org/luv-yocto/wiki/Send--LUV-test-results-to-an-HTTP-server)
