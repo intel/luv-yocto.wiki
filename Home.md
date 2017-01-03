@@ -4,7 +4,7 @@
 
 The Wiki page consists of documentation about various topics, for starters such as getting started with the project - like submitting patches and how new features can be configured easily. 
 
-For all the documentation, checkout the 'Pages' here on the top right corner.
+For all the documentation, checkout the links under 'Bonus Documentation' section on the right.
 
 We welcome contributions to the documentation and LUV team will gladly help set up a page for you!
 
