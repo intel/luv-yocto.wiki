@@ -10,4 +10,4 @@ We welcome contributions to the documentation and LUV team will gladly help set 
 
 Questions, concerns about documentation?
 
-feel free to contact us at luv@lists.01.org
+Feel free to contact us at luv@lists.01.org
