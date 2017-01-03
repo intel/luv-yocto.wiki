@@ -141,14 +141,14 @@ Client side
 
 Following the above steps will give you a working web server that's able to accept the results of the test suite. So how do we actually get the results sent there? 
 
-#. Download the LUV Live image from `here`_.
+#. Download the LUV Live image from `here`_
 
 #. Download the script `modify_luv_netboot_efi.py`_ from the github repo.
 
 Now we'll use the Python script to customize the binary image.  This script will enable a feature in the EFI binary that allows the results to be sent to a centralized location, such as a webserver, when booting LUV via netboot.
 
 Modifying the binary with a script can be tricky; there is a high chance of making it unreadable while modifying it.  So care has been taken to ensure that the script allows for modification of the luv_storage parameter only when it
-is of a certain size.  Read more about the usage of this script in the `link`_. 
+is of a certain size.  Read more about the usage of this script in the `link`_
 
 #. Run the script
 
@@ -160,6 +160,6 @@ is of a certain size.  Read more about the usage of this script in the `link`_.
 .. _Apache2 has already been installed: https://help.ubuntu.com/lts/serverguide/httpd.html
 .. _PHP code: http://www.tizag.com/phpT/fileupload.php
 .. _luv-netboot-image: https://01.org/linux-uefi-validation/downloads
-.. _here: `https://01.org/linux-uefi-validation/downloads
+.. _here: https://01.org/linux-uefi-validation/downloads
 .. _modify_luv_netboot_efi.py: https://github.com/01org/luv-yocto/blob/next/meta-luv/utils/modify_luv_netboot_efi.py
-.._link: `https://github.com/01org/luv-yocto/wiki/Using-LUV-Script-modify_luv_netboot_efi.py
+.. _link: https://github.com/01org/luv-yocto/wiki/Using-LUV-Script-modify_luv_netboot_efi.py
