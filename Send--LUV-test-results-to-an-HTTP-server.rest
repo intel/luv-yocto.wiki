@@ -154,27 +154,4 @@ is of a certain size.  Read more about the usage of this script in the `link com
 
      $ ./modify_luv_netboot_efi.py -f /path/to/luv-netboot-image.efi -n 10.20.30.40,64001 -u http://ipaddress/cgi-bin/upload.php
 
-   We're passing the IP address instead of the domain name because LUV doesn't resolve the domain hostname to an IP address.  So for the sake of simplicity, IP address is used.  You can also run the script with the :option:`--verbose`` option.  
-
- 
-.. TODO: finish this.
-
-    
-In the works
-------------
-
-This bonus documentation is a Work In Progress (WIP).  LUV engineers are currently working on and reviewing patches to implement support for the client side, where a simple ``LUV.cfg`` file at the top of the boot partition can be set with specific parameters that make configuration even easier.  See also: 
-
-`https://lists.01.org/pipermail/luv/2016-August/001254.html <https://lists.01.org/pipermail/luv/2016-August/001254.html>`_
-
-`https://lists.01.org/pipermail/luv/2016-August/001263.html <https://lists.01.org/pipermail/luv/2016-August/001263.html>`_
-
-`https://lists.01.org/pipermail/luv/2016-August/00127.html <https://lists.01.org/pipermail/luv/2016-August/001267.html>`_
-
-
-.. _our downloads page: https://01.0rg/linux-ufei-validation/downloads
-.. _Apache2 has already been installed: https://help.ubuntu.com/lts/serverguide/httpd.html
-.. _PHP code: http://www.tizag.com/phpT/fileupload.php
-.. _luv-netboot-image: https://01.org/linux-uefi-validation/downloads
-.. _here: `https://01.org/linux-uefi-validation/downloads
-.. _modify_luv_netboot_efi.py: https://github.com/01org/luv-yocto/modify_luv_netboot_efi.py
+   We're passing the IP address instead of the domain name because LUV doesn't resolve the domain hostname to an IP address.  So for the sake of simplicity, IP address is used.  You can also run the script with the :option:`--verbose`` option.
