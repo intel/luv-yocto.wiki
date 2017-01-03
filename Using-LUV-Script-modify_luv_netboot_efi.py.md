@@ -42,6 +42,6 @@ To see which parameters have changed or if the script is reading the correct EFI
 
 `$ ./modify_luv_netboot_efi.py -u http://ipaddress/cgi-bin/upload.php -f /path/to/luv-netboot-image.efi -n 10.20.30.40,64001 -v`
 
-For information on how to get the correct URL for the web server if you already have or created one, refer to the documentation at https://github.com/01org/luv-yocto/wiki/Send--LUV-test-results-to-an-HTTP-server. Also, refer to “Steps on how to get IP address and choose port number” under section IV in meta-luv/README if you are unsure of choosing the port number or the IP address.
+For information on how to get the correct URL for the web server if you already have or created one, refer to the documentation [link](https://github.com/01org/luv-yocto/wiki/Send--LUV-test-results-to-an-HTTP-server). Also, refer to “Steps on how to get IP address and choose port number” under section IV in meta-luv/README if you are unsure of choosing the port number or the IP address.
 
 Any questions or concerns? Ask us at luv@lists.01.org.
