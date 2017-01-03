@@ -2,3 +2,5 @@
 
 ## Tips and Tricks
 * [Send LUV test results to an HTTP server](https://github.com/01org/luv-yocto/wiki/Send--LUV-test-results-to-an-HTTP-server)
+
+* [ Using LUV Script modify luv_netboot_efi.py](https://github.com/01org/luv-yocto/wiki/Using-LUV-Script-modify_luv_netboot_efi.py)
