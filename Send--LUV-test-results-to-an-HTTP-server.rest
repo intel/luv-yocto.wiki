@@ -161,5 +161,5 @@ is of a certain size.  Read more about the usage of this script in the `link`_
 .. _PHP code: http://www.tizag.com/phpT/fileupload.php
 .. _luv-netboot-image: https://01.org/linux-uefi-validation/downloads
 .. _here: https://01.org/linux-uefi-validation/downloads
-.. _modify_luv_netboot_efi.py: https://github.com/01org/luv-yocto/blob/next/meta-luv/utils/modify_luv_netboot_efi.py
+.. _modify_luv_netboot_efi.py: https://github.com/01org/luv-yocto/blob/next/meta-luv/utils/
 .. _link: https://github.com/01org/luv-yocto/wiki/Using-LUV-Script-modify_luv_netboot_efi.py
