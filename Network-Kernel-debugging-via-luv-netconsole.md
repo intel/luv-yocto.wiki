@@ -1,25 +1,22 @@
-So, what’s up fellas! LUV’ing so far?. LUV has grown so much since we last discussed about it. In this article we will talk about one of the coolest features of LUV. Lets dive in!
- 
-Debugging is important specifically if you are working to resolve an issue, if you can’t move further with your testing  or your system doesn’t support any sort of testing. It can be really helpful if you can reproduce the same issue. Debugging can be done in many ways.
+So, what’s up fellas! LUV’ing it so far? Linux UEFI Validation (LUV) has grown so much since we last discussed it. In this article, we will talk about one of the coolest features of LUV, debugging. Let's dive in!
 
+Debugging is important, especially if you are trying to resolve an issue, if you can’t move further with your testing, or your system doesn’t support any sort of testing. It can be really helpful if you can reproduce the same issue. Debugging can be done in several ways.
 
-The serial console is a connection over the RS-232 or serial port connection that allows an user to access a computer/system console. Such console is accessed via multiple programs such as, [PUTTY](http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html) and [PICOCOM](https://developer.ridgerun.com/wiki/index.php/Setting_up_Picocom_-_Ubuntu) etc.,  If an user faces an issue such as kernel panic that is displayed on the screen then serial console can be used to record that message. Using serial console requires another machine. Given that this is one of the simplest forms of debugging and is most reliable in cases specially where we don’t have access to the hardware debugger, the downside of serial console is that it will miss very early boot problems when the serial ports are still not enabled.
+The first debugging method is via the serial console. The serial console is a connection over the RS-232 or serial port connection that allows an user to access a computer/system console. The serial console is accessed via multiple programs such as, [PuTTY](http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html), [PICOCOM](https://developer.ridgerun.com/wiki/index.php/Setting_up_Picocom_-_Ubuntu), and others. Using the serial console requires a second computer to access the first. If you face an issue such as a kernel panic that is displayed on the screen, then a serial console can be used to record that message.  This is one of the simplest forms of debugging and is most reliable especially when you don’t have access to the hardware debugger. However, the downside of the serial console is that it will miss very early boot problems when the serial ports are not yet enabled.
  
-What if the machine is located else? And where do you still want to use this reliable way to record the messages? 
- 
-Well, one can try Telnet. Telnet is an application layer protocol that works over TCP/IP protocol for accessing remote computers. With Telnet, a user can access a computer that is located remotely. It works when an user installs a Telnet application in his/her computer and also on the computer that he/she wishes to telnet.
+If the computer is located elsewhere, and you still want to use the serial console to record the messages reliably, try the second debugging method, Telnet. Telnet is an application-layer protocol that works over TCP/IP to access a remote computer. You install a Telnet application on the local computer and on the remote computer to which you wish to connect.
 
-Or try Netconsole! Netconsole is a Linux feature and a kernel module that sends all kernel log messages to a remote machine over the network. It does not have all overwhelming userspace messages and pretty convenient when a serial console is unavailable. Netconsole (network console) is just an alternative to serial console and  is most useful when the system has no serial port as is the case with many systems in the field for instance laptops.
+The third debugging method is via network console, Netconsole. Netconsole is a Linux feature and a kernel module that sends all kernel log messages to a remote computer over the network. It does not have overwhelming userspace messages and is convenient when a serial console is unavailable. Netconsole is an alternative to a serial console and is convenient when the computer does not have a serial port, as is the case with many computers in the field, such as laptops.
  
-Of all the available options we choose to proceed with Netconsole as already stated, it comes in handy when no serial console is available and, importantly, it is a powerful kernel debugging tool. It sends the kernel log messages(dmesg)to a different machine over UDP packets and helps in kernel debugging when there is system hang.
+Of all the available options we choose to use Netconsole because it is useful when no serial console is available and, importantly, it is a powerful kernel debugging tool. It sends the kernel log messages (dmesg) to a different computer over UDP packets and helps in kernel debugging when the system hangs.
  
-LUV is used to test systems for any firmware issues and there is a possibility that the system may hang during the execution of LUV. It is very important that LUV gets the debug information to narrow down the causes and provide support to its users.
+LUV is used to test systems for any firmware issues. There is a possibility that the system may hang during the execution of LUV. It is very important that LUV gets the debug information to narrow down the causes and provide support to its users.
 
-In order to make use of the netconsole feature in LUV ,users must be aware of its usage. Let’s discuss how it is used..
+To use the Netconsole feature in LUV, you must be aware of how it is used.
  
-The current release of luv-netconsole could support Linux and Microsoft Windows hosts and remote machines. However, at the moment it is only possible to make changes in the luv.cfg file using a Linux system. This file is available in the second partition of the image mounted or flashed in a USB stick.
+The current release of luv-netconsole could support Linux and Microsoft Windows hosts and remote computers. However, at the moment it is only possible to make changes in the luv.cfg file using a Linux system. This file is available in the second partition of the image mounted or flashed in a USB stick.
  
-Choose the IP address and port number where you want all messages to be sent to. Once decided, you can replace the dummy IP address and port number given in luv.cfg(available in boot partition) as LUV_NETCONSOLE=10.11.12.13,64001 (the IP address and port number respectively).
+Choose the IP address and port number to which you want all messages sent. Once decided, you can replace the dummy IP address and port number given in luv.cfg (available in boot partition) as LUV_NETCONSOLE=10.11.12.13,64001 (the IP address and port number respectively).
 
 screenshot 1
 
