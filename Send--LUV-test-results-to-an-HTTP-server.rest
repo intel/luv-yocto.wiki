@@ -50,22 +50,18 @@ Server side
 
    ``AddDescription`` is a directive that specifies the format of the uploaded file. Add other formats, if needed.
 
-#.  Create ``upload.php`` under ``/usr/lib/cgi-bin/`` 
+#. Create ``upload.php`` under ``/usr/lib/cgi-bin/``:
+
+   .. code-block:: php
     
       <?php
       //
-
       // Copyright 2016 Intel Corporation; author Gayatri Kammela
-
       //
-
       // This script enables the HTTP POST method and allows the user to upload the
-
       // file to specified location/directory 
-
       //
-
-      // specify the directory where all the uploads should go to
+      // Specify the directory where all the uploads should go to
 
       $uploads_dir = "/var/www/luv-storage/";
 
@@ -105,15 +101,23 @@ Server side
       ?>
 
 
-    $ sudo chmod +x upload.php
+#. Set the correct permission on the script we just created:
 
-    The script checks for the size of the uploading file and, if it is more than 500 KB, will not upload the file.  
-    For files less than 500 KB, it checks for an existing file with the same name; and if it exists, 
-    renames it and uploads it to the ``luv-storage`` directory.
+   .. code-block:: console
 
-#. Include the path where the uploaded PHP script resides  This script is responsible for file upload using POST method as Apache2 doesn't support ``POST`` method by default.
+      $ sudo chmod +x upload.php
 
-#. Now go to the ``sites-available`` directory and edit ``000-default.conf`` to be sure DocumentRoot points to ``/var/www/`` (this setting may be different if you have previously customized Apache2).
+   The script checks for the size of the uploading file and, if it is more than 500 KB, 
+   it will not upload the file.  For files less than 500 KB, it checks for an existing 
+   file with the same name; and if it exists, renames it and uploads it to the ``luv-storage`` 
+   directory.
+
+#. Include the path where the uploaded PHP script resides  This script is responsible for 
+   file upload using POST method as Apache2 doesn't support ``POST`` method by default.
+
+#. Now go to the ``sites-available`` directory and edit ``000-default.conf`` to be sure 
+   DocumentRoot points to ``/var/www/`` (this setting may be different if you have 
+   previously customized Apache2).
 
    Right below the ``ServerAdmin webmaster@localhost`` add/ edit as follows:
 
@@ -130,31 +134,45 @@ Server side
 
    $ sudo a2enmod default
 
-#. Restart the server::
+#. Lastly, restart the server::
 
-   # sudo service apache2 restart
+   $ sudo service apache2 restart
 
    
 
 Client side
 -----------
 
-Following the above steps will give you a working web server that's able to accept the results of the test suite. So how do we actually get the results sent there? 
+Following the above steps will give you a working web server 
+that's able to accept the results of the test suite. So how do 
+we actually get the results sent there? 
 
-#. Download the LUV Live image from `here`_
+#. Download the LUV Live image from `here`_.
 
-#. Download the script `modify_luv_netboot_efi.py`_ from the github repo.
+#. Download the script `modify_luv_netboot_efi.py`_ from the 
+   github repo.
 
-Now we'll use the Python script to customize the binary image.  This script will enable a feature in the EFI binary that allows the results to be sent to a centralized location, such as a webserver, when booting LUV via netboot.
+Now we'll use the Python script to customize the binary image. This 
+script will enable a feature in the EFI binary that allows the 
+results to be sent to a centralized location, such as a webserver, 
+when booting LUV via netboot.
 
-Modifying the binary with a script can be tricky; there is a high chance of making it unreadable while modifying it.  So care has been taken to ensure that the script allows for modification of the luv_storage parameter only when it
-is of a certain size.  Read more about the usage of this script in the `link`_
+Modifying the binary with a script can be tricky; there is a high 
+chance of making it unreadable while modifying it.  So care has 
+been taken to ensure that the script allows for modification of 
+the luv_storage parameter only when it is of a certain size. Read 
+more about the usage of this script in the `link`_.
 
-#. Run the script
+Now we simply run the script:
 
-     $ ./modify_luv_netboot_efi.py -f /path/to/luv-netboot-image.efi -n 10.20.30.40,64001 -u http://ipaddress/cgi-bin/upload.php
+   .. code-block:: console
 
-   We're passing the IP address instead of the domain name because LUV doesn't resolve the domain hostname to an IP address.  So for the sake of simplicity, IP address is used.  You can also run the script with the :option:`--verbose`` option.
+      $ ./modify_luv_netboot_efi.py -f /path/to/luv-netboot-image.efi -n 10.20.30.40,64001 -u http://ipaddress/cgi-bin/upload.php
+
+   We're passing the IP address instead of the domain name because 
+   LUV doesn't resolve the domain hostname to an IP address. So for 
+   the sake of simplicity, IP address is used.  You can also run the 
+   script with the :option:`--verbose` option.
 
 .. _our downloads page: https://01.0rg/linux-ufei-validation/downloads
 .. _Apache2 has already been installed: https://help.ubuntu.com/lts/serverguide/httpd.html
