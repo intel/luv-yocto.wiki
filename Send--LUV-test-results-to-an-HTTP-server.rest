@@ -15,27 +15,35 @@ For the sake of simplicity, the LUV team tested this on Ubuntu 14.04 machine and
 Server side
 -----------
 
-#. We presume sudo privileges and that `Apache2 has already been installed`_ on the Ubuntu machine.  If it isn't run::
+#. We presume sudo privileges and that `Apache2 has already been installed`_ on 
+   the Ubuntu machine.  If it isn't run::
 
    $ sudo apt-get install apache2
 
-#. Check under ``http://localhost/`` to confirm you see the default page.  Now we are ready to customize it to suit our needs.
+#. Check under ``http://localhost/`` to confirm you see the default page.  Now we 
+   are ready to customize it to suit our needs.
 
-#. The default location of the server files when installing Apache is ``/var/www/``; this is where the uploads will be saved.  Create a directory here
+#. The default location of the server files when installing Apache is ``/var/www/``; this 
+   is where the uploads will be saved.  Create a directory here:
 
-   ::
-
+   .. code-block:: console
+ 
       $ sudo su
       # cd /var/www
       # mkdir luv-storage
 
-#. Install the necessary modules to allow the web server to accept our ``POST`` requests from the PHP file we are going to create.
+#. Install the necessary modules to allow the web server to accept our ``POST`` 
+   requests from the PHP file we are going to create.
 
-   $ sudo apt-get install php7.0
+   .. code-block:: console
 
-   $ sudo apt-get install libapache2-mod-php7.0
+      $ sudo apt-get install php7.0
+      $ sudo apt-get install libapache2-mod-php7.0
  
-#. So far we've created a directory for storing the results and installed the required module.  Now we let the web server know that ``luv-storage`` is the directory where the results should be posted.  So we configure ``apache2.conf`` (located under ``/etc/apache2/apache2.conf``) as follows with the following blocks:: 
+#. So far we've created a directory for storing the results and installed the 
+   required module.  Now we let the web server know that ``luv-storage`` is the 
+   directory where the results should be posted.  So we configure ``apache2.conf``
+   (located under ``/etc/apache2/apache2.conf``) as follows with the following blocks:: 
   
      <Directory "/var/www/">
         Options Indexes FollowSymLinks Includes ExecCGI 
@@ -169,10 +177,10 @@ Now we simply run the script:
 
       $ ./modify_luv_netboot_efi.py -f /path/to/luv-netboot-image.efi -n 10.20.30.40,64001 -u http://ipaddress/cgi-bin/upload.php
 
-   We're passing the IP address instead of the domain name because 
-   LUV doesn't resolve the domain hostname to an IP address. So for 
-   the sake of simplicity, IP address is used.  You can also run the 
-   script with the :option:`--verbose` option.
+We're passing the IP address instead of the domain name because 
+LUV doesn't resolve the domain hostname to an IP address. So for
+the sake of simplicity, IP address is used.  You can also run the
+script with the :option:`--verbose` option.
 
 .. _our downloads page: https://01.0rg/linux-ufei-validation/downloads
 .. _Apache2 has already been installed: https://help.ubuntu.com/lts/serverguide/httpd.html
