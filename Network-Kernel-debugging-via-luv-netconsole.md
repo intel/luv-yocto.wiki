@@ -20,11 +20,11 @@ The current release of luv-netconsole supports Linux and Microsoft* Windows* hos
  
 Choose the IP address and port number to which you want all messages sent. Once decided, you can replace the dummy IP address and port number given in luv.cfg (available in boot partition) as `LUV_NETCONSOLE=10.11.12.13,64001` (the IP address and port number respectively).
 
-screenshot 1
+![](https://github.com/DougTW/LUV-images/screenshot1.png)
 
 The luv.cfg file is located in boot partition. Edit the file to meet the needs of netconsole.
 
-screenshot 2
+![](https://github.com/DougTW/LUV-images/screenshot2.png)
 
 ### Obtaining IP Address and Port Number
 To get the ip address and port number on a Linux computer, open a terminal and run the following command:
