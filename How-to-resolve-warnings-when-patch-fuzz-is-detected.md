@@ -1,49 +1,6 @@
 Poky has now started issuing warnings while executing do_patch when patches are applied to any recipe source with some of the patch context ignored. 
 
-This warning occurs in the following cases:
-
-Patch to be applied:
-
-========
-context line 1
-context line 2
-context line 3
-+newly added line
-context line 4
-context line 5
-context line 6
-========
-
-Original source code:
-
-========
-different context line 1
-different context line 2
-context line 3
-context line 4
-different context line 5
-different context line 6
-========
-
-Outcome:
-
-========
-different context line 1
-different context line 2
-context line 3
-newly added line
-context line 4
-different context line 5
-different context line 6
-========
-
-Chances are, the newly added line was actually added in a completely 
-wrong location, or it was already in the original source, and was added 
-for the second time. This is especially possible, if the context line 3 
-and 4 are blank or have only generic things in them like #endif or }. 
-Even worse, there is currently no warning when this happens, and 
-depending on the patched code, it can (and does) still compile without 
-errors.
+This happens when the newly added line was actually added in a completely wrong location, or it was already in the original source, and was added for the second time. 
 
 Below is an example of such a warning:
         WARNING: autogen-native-5.18.12-r0 do_patch:
