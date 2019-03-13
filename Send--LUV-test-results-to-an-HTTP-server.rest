@@ -1,3 +1,5 @@
+DISCLAIMER: This Wiki just serves as a reference implementation of an HTTP server which could be used to send the LUV test results. 
+
 The default behavior of a **LUV Live Test** is to store the results of the tests in a directory called ``luv-results`` directly on the disk where you created the original LUV image.  This is all done automatically when booting via diskboot, and was designed to be simple and easy for users.
 
 However, what if there is a situation where writing back to the USB (or other) media isn't feasible? It is indeed possible to boot the LUV test suite with network boot (``netboot``) and to collect the results in a centralized location where they can be stored and reviewed entirely independent from your client machine.  
