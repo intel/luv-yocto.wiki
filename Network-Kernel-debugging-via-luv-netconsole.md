@@ -46,12 +46,7 @@ To get the ip address and port number on a Windows computer, open a command prom
 
 >`ipconfig`
 
-screenshot 3
-
- 
 Look for the IPV4 Address.
-
-screenshot 4
 
 On the remote computer, use netcat or nc to listen to all the messages that are being sent:
  
@@ -61,16 +56,13 @@ Here is an example:
 
    `$ netcat -l -u 64001`
 
-screenshot 5
+You can also use socat for this same purpose:
 
-screenshot 6
+   `$ socat - udp-recv:<port>`
 
-screenshot 7
+In our example:
 
-screenshot 8
-
-screenshot 9
+   `$ socat - udp-recv:64001`
 
 In this way, all the messages are available on a machine to which you are listening. Happy debugging!
-
 
